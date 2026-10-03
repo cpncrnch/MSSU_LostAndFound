@@ -1,0 +1,148 @@
+<!--
+Command Line Vets
+Brian Brown, S00709110
+Zach Solomon, 
+Dr. Bhavana Bhardwaj
+CIS 0340 Website Administration II
+M, W 10:00 - 10:50 a.m.
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Found Item</title>
+
+  <!-- CSS style page link -->
+  <link rel="stylesheet" type="text/css" href="css/styles.css">
+
+  <!-- Tab favicon adapted from MSSU's Webpage: https://www.mssu.edu/ -->
+  <link href="images/favicon.ico" rel="icon" type="image/x-icon">
+</head>
+
+<body>
+  <!-- MSSU's "matching" logo strip -->
+  <!-- To help make this page mimic an MSSU webpage, the following MSSU
+   logo and link were adapted from the Missouri Southern State University
+   main website: https://www.mssu.edu/ -->
+  <header>
+    <div class="wrapper">
+      <div class = "logo">
+        <!-- NOTE: Link to main home page. -->
+        <a href="https://www.mssu.edu/">
+          <img alt="Missouri Southern State University" src="images/header-logo.png" height="82" width="240">
+        </a>
+        <!-- End of MSSU's part of the web page header -->
+
+        <!-- This is our content for the header -->
+        <h2 class="whiteText" style="text-align: center;">FOUND ITEM</h2>
+        <p class="yellowText">This is a FAUX MSSU website!!</p>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main body -->
+  <div class="foundBody"> 
+    <h2>Report a Found Item</h2>
+    
+      <!-- item found input form -->
+      <form>
+
+        <!-- Description of the item that was found -->
+        <!-- 'for' ties label to the control's id,
+             name identifies the control's return data -->
+        <label for="itemDescription">Item Description:</label>
+        <input type="text" id="itemDescription" name="itemDescription"> <!--  text input element -->
+
+      <br><br>
+
+      <!-- Date the item was found -->
+      <label for="dateFound">Date Found:</label> 
+      <input type="date" id="dateFound" name="dateFound"> <!--  date picker element -->
+
+      <br><br>
+
+      <!-- Location where the item was found -->
+      <!-- Do we want a drop down / combo box here with bldg names? -->
+      <label for="locationFound">Location Found:</label>
+      <input type="text" id="locationFound" name="locationFound"> <!--  text input element -->
+
+      <br><br>
+
+      <!-- Finder Notes -->
+      <label for="notes">Notes:</label>
+      <textarea id="notes" name="notes"></textarea> <!--  text area input element -->
+
+      <br><br>
+
+      <!-- Current location of the item -->
+      <p>Where is the item?</p>
+
+      <!--  radio buttons element -->
+      <input type="radio"
+        id="policeItem"
+        name="itemLocation"
+        value="police">
+      <label for="policeItem">Turned in to Campus Police</label>
+
+      <br>
+
+      <input type="radio"
+        id="haveItem"
+        name="itemLocation"
+        value="finder">
+      <label for="haveItem">I still have it</label>
+
+      <div id="contactInfo">
+
+        <br>
+
+        <!-- Should we have the student / staff id entered here as well?? -->
+        <label for="contactName">Name:</label>
+        <!--  text input element -->
+        <input type="text"
+        id="contactName"
+        name="contactName"> 
+
+        <br><br>
+
+        <!-- Email required (or phone??) for loser to contact finder -->
+        <!-- behind the scenes contact only -->
+        <label for="contactEmail">Email:</label>
+        <!--  email input element -->
+        <input type="email"
+        id="contactEmail"
+        name="contactEmail">
+
+        <!-- Do we need phone number? Will we have a way to text finder? -->
+      </div>
+
+      <br><br>
+
+      
+        <!-- TODO: Need to add entry verification:
+            Description, Date, Location, Where is it,
+            Name and Email before Submit button is 
+            enabled -->
+
+      <button type="submit">Submit</button> <!--  button element -->
+
+    </form>
+  </div>
+
+
+  <!-- bottom of page copyright and acknowledgement footer -->
+  <footer>
+    <p>&copy; 2026.<br>
+      This page was developed for the Fall 2026 CIS 340 Website Administration II class
+      by the Command Line Vets, Zach Solomon & Brian Brown. All rights reserved.</p>
+  </footer>
+
+</body>
+
+</html>
+

@@ -1,3 +1,12 @@
+<!--
+Command Line
+Brian Brown, S00709110
+Zach Solomon, 
+Dr. Bhavana Bhardwaj
+CIS 0340 Website Administration II
+M, W 10:00 - 10:50 a.m.
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,11 +16,17 @@
   <title>MSSU Lost & Found</title>
 
   <!-- CSS style page link -->
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" type="text/css" href="css/styles.css">
+
+  <!-- Tab favicon adapted from MSSU's Webpage: https://www.mssu.edu/ -->
+  <link href="images/favicon.ico" rel="icon" type="image/x-icon">
 </head>
 
 <body>
   <!-- MSSU's "matching" logo strip -->
+  <!-- To help make this page mimic an MSSU webpage, the following MSSU
+   logo and link were adapted from the Missouri Southern State University
+   main website: https://www.mssu.edu/ -->
   <header>
     <div class="wrapper">
       <div class = "logo">
@@ -19,7 +34,9 @@
         <a href="https://www.mssu.edu/">
           <img alt="Missouri Southern State University" src="images/header-logo.png" height="82" width="240">
         </a>
+        <!-- End of MSSU's part of the web page header -->
 
+        <!-- This is our content for the header -->
         <h2 class="whiteText" style="text-align: center;">MSSU LOST AND FOUND</h2>
         <p class="yellowText">This is a FAUX MSSU website!!</p>
 
@@ -29,10 +46,21 @@
 
   <!-- Main body -->
 
+  <div class="lostFoundButtons">
+    <button onclick="window.location.href='lost.html'">
+        I LOST ...
+    </button>
 
+    <button onclick="window.location.href='found.html'">
+      I FOUND ...
+    </button>
+  </div>
 
-
-
+<div class="policeLogin">
+    <button onclick="window.location.href='policeLogin.html'">
+        Campus Police Login
+    </button>
+</div>
 
 
 

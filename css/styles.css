@@ -7,10 +7,12 @@ M, W 10:00 - 10:50 a.m.
 */
 
 /*
-As this webpage is being designed to mimic MSSU's functionality, we
-have adopted the same coloring, heading, and other structures to match.
-The following information was used from MSSU's main landing web page:
+As this webpage is being designed to mimic MSSU's image and functionality,
+we have adopted the same coloring, heading, and other structures to match.
+The following information was adapted from MSSU's main landing web page:
 */
+
+/* Not Sure what exactly we need to keep for that same look? */
 
 /* Variables */
 :root {
@@ -62,9 +64,9 @@ header {
 }
 
 
-/* Our Content */
+/* Our Content begins here */
 /* Positions items in the logo strip beside each other with a
-   30-pixel gap and vertically centers them in relation to the logo */
+   50-pixel gap and vertically centers them in relation to the logo */
 .logo {
     display: flex;
     align-items: center;
@@ -74,4 +76,56 @@ header {
 /* creates a white teext class similar to MSSU's yellowText */
 .whiteText {
     color: var(--white);
+}
+
+/* Positions footer consistently on each page */
+footer {
+    margin-left: 20px;                /* space to left of footer */
+    margin-right: 20px;               /* space to right of footer */
+}
+
+/* button positioning */
+.lostFoundButtons {
+    display: flex;                    /* buttons sit next to each other */
+    gap: 20px;                        /* space between buttons */
+    justify-content: center;          /* centers buttons horz on page */ 
+
+    margin-top: 40px;                 /* space above lost&found buttons */
+    margin-bottom: 40px;              /* space below lost&found buttons */
+}
+
+.policeLogin {
+    display: flex;                    /* use flexbox for positioning */ 
+    justify-content: center;          /* centers button horz on page */ 
+
+    margin-top: 40px;                 /* space above Police Login */ 
+    margin-bottom: 40px;              /* space below Police Login */ 
+}
+
+/* button appearance */
+.lostFoundButtons button,
+.policeLogin button {
+    width: 250px;                     /* makes all main buttons the same width */
+    padding: 15px;                    /* adds space between button text and border */
+
+    background-color: var(--white);   /* white button background */
+    color: var(--dkGray);             /* dark gray button text */
+
+    border: 2px solid var(--yellow);  /* 2px MSSU yellow border around button */
+    border-radius: 40px;              /* rounds corners to create pill shape */
+
+    font-family: var(--montserrat);   /* uses MSSU-style Montserrat font - not implemented yet */
+    font-size: 18px;                  /* sets button text size */
+    font-weight: 700;                 /* makes button text bold */
+    text-transform: uppercase;        /* capitalizes all button text */
+}
+
+/* Positions the main content of the Found Item page */
+.foundBody { 
+    margin-left: 40px;                /* space to left of Found body */ 
+} 
+
+/* Sets the Found Item page heading to MSSU dark green */
+.foundBody h2 { 
+    color: var(--dkGreen);            /* dark green heading text */
 }

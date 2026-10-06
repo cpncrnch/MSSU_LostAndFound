@@ -23,6 +23,9 @@ M, W 10:00 - 10:50 a.m.
   <link href="images/favicon.ico" rel="icon" type="image/x-icon">
 </head>
 
+<!-- Load JS handler for Found Item form -->
+<script src="js/found.js"></script>
+
 <body>
   <!-- MSSU's "matching" logo strip -->
   <!-- To help make this page mimic an MSSU webpage, the following MSSU
@@ -49,27 +52,39 @@ M, W 10:00 - 10:50 a.m.
   <div class="foundBody"> 
     <h2>Report a Found Item</h2>
     
+    <!-- JS display for submission status -->
+    <p id="foundStatus"></p>
+    
       <!-- item found input form -->
-      <form>
+      <form id="foundForm">
 
         <!-- Description of the item that was found -->
         <!-- 'for' ties label to the control's id,
              name identifies the control's return data -->
         <label for="itemDescription">Item Description:</label>
-        <input type="text" id="itemDescription" name="itemDescription"> <!--  text input element -->
+        <input type="text"
+         id="itemDescription"
+         name="itemDescription"
+         required> <!--  text input element -->
 
       <br><br>
 
       <!-- Date the item was found -->
       <label for="dateFound">Date Found:</label> 
-      <input type="date" id="dateFound" name="dateFound"> <!--  date picker element -->
+      <input type="date"
+       id="dateFound"
+       name="dateFound"
+       required> <!--  date picker element -->
 
       <br><br>
 
       <!-- Location where the item was found -->
       <!-- Do we want a drop down / combo box here with bldg names? -->
       <label for="locationFound">Location Found:</label>
-      <input type="text" id="locationFound" name="locationFound"> <!--  text input element -->
+      <input type="text"
+       id="locationFound"
+       name="locationFound"
+       required> <!--  text input element -->
 
       <br><br>
 
@@ -86,7 +101,8 @@ M, W 10:00 - 10:50 a.m.
       <input type="radio"
         id="policeItem"
         name="itemLocation"
-        value="police">
+        value="police"
+        required>
       <label for="policeItem">Turned in to Campus Police</label>
 
       <br>
@@ -105,8 +121,9 @@ M, W 10:00 - 10:50 a.m.
         <label for="contactName">Name:</label>
         <!--  text input element -->
         <input type="text"
-        id="contactName"
-        name="contactName"> 
+         id="contactName"
+         name="contactName"
+         required> 
 
         <br><br>
 
@@ -115,8 +132,9 @@ M, W 10:00 - 10:50 a.m.
         <label for="contactEmail">Email:</label>
         <!--  email input element -->
         <input type="email"
-        id="contactEmail"
-        name="contactEmail">
+         id="contactEmail"
+         name="contactEmail"
+         required>
 
         <!-- Do we need phone number? Will we have a way to text finder? -->
       </div>

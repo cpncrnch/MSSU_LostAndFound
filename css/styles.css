@@ -129,3 +129,56 @@ footer {
 .foundBody h2 { 
     color: var(--dkGreen);            /* dark green heading text */
 }
+
+/* Positions the main content of the Lost Item page */
+.lostBody {
+    margin-left: 40px;                /* same left inset as the Found page */
+    text-align: left;                 /* keep labels, fields, and list on the left */
+}
+
+/* Sets the Lost Item page heading to MSSU dark green */
+.lostBody h2 {
+    color: var(--dkGreen);            /* dark green heading text */
+    text-align: left;
+}
+
+.lostBody form,
+.lostBody p,
+.lostBody label,
+.lostBody input,
+.lostBody textarea,
+.lostBody button,
+.lostBody ol {
+    text-align: left;
+}
+
+/* Recently found list under the lost report */
+.foundList {
+    color: var(--dkGray);
+    line-height: 1.6;
+    max-width: 720px;
+    padding-left: 20px;               /* keep the numbers beside the left edge */
+}
+
+/* Campus police desk uses the same left alignment as lost and found */
+.adminBody {
+    margin-left: 40px;                /* same left inset as the Found page */
+    margin-right: 40px;
+    text-align: left;
+}
+
+.adminBody h2 {
+    color: var(--dkGreen);            /* dark green heading text */
+    text-align: left;
+}
+
+.adminBody form,
+.adminBody p,
+.adminBody label,
+.adminBody input,
+.adminBody textarea,
+.adminBody button,
+.adminBody ol {
+    text-align: left;
+}
+}

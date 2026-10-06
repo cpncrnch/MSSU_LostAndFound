@@ -1,0 +1,82 @@
+<!--
+Command Line Vets
+Brian Brown, S00709110
+Zach Solomon, 
+Dr. Bhavana Bhardwaj
+CIS 0340 Website Administration II
+M, W 10:00 - 10:50 a.m.
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Police Login</title>
+
+  <!-- CSS style page link -->
+  <link rel="stylesheet" type="text/css" href="css/styles.css">
+
+  <!-- Tab favicon adapted from MSSU's Webpage: https://www.mssu.edu/ -->
+  <link href="images/favicon.ico" rel="icon" type="image/x-icon">
+</head>
+
+<body>
+  <!-- MSSU's "matching" logo strip -->
+  <!-- To help make this page mimic an MSSU webpage, the following MSSU
+   logo and link were adapted from the Missouri Southern State University
+   main website: https://www.mssu.edu/ -->
+  <header>
+    <div class="wrapper">
+      <div class = "logo">
+        <!-- NOTE: Link to main home page. -->
+        <a href="https://www.mssu.edu/">
+          <img alt="Missouri Southern State University" src="images/header-logo.png" height="82" width="240">
+        </a>
+        <!-- End of MSSU's part of the web page header -->
+
+        <!-- This is our content for the header -->
+        <h2 class="whiteText" style="text-align: center;">CAMPUS POLICE LOGIN</h2>
+        <p class="yellowText">This is a FAUX MSSU website!!</p>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main body -->
+  <div class="adminBody">
+    <h2>Campus Police Login</h2>
+    <p>Sign in to log lost items and search property currently held by Campus Police.</p>
+
+    <!-- Class demo only. Any filled-in name and password opens the desk. -->
+    <form action="policeDesk.html" method="get">
+
+      <label for="officerName">Officer Name:</label>
+      <input type="text" id="officerName" name="officerName" required>
+
+      <br><br>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required>
+
+      <br><br>
+
+      <button type="submit">Log In</button>
+
+    </form>
+
+    <p><a href="index.html">Return to Lost and Found home</a></p>
+  </div>
+
+  <!-- bottom of page copyright and acknowledgement footer -->
+  <footer>
+    <p>&copy; 2026.<br>
+      This page was developed for the Fall 2026 CIS 340 Website Administration II class
+      by the Command Line Vets, Zach Solomon & Brian Brown. All rights reserved.</p>
+  </footer>
+
+</body>
+
+</html>

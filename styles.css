@@ -1,0 +1,258 @@
+/*
+Brian Brown, S00709110
+Zach Solomon, 
+Dr. Bhavana Bhardwaj
+CIS 0340 Website Administration II
+M, W 10:00 - 10:50 a.m.
+*/
+
+/*
+As this webpage is being designed to mimic MSSU's image and functionality,
+we have adopted the same coloring, heading, and other structures to match.
+The following information was adapted from MSSU's main landing web page:
+*/
+
+/* Not Sure what exactly we need to keep for that same look? */
+
+/* Variables */
+:root {
+  /*colors*/
+  --white: #ffffff;
+  --yellow: #F6CF3C;
+  --dkGreen: #014B28;
+  --medGreen: #026A37;
+  --dkGray: #212121;
+  --medGray: #707070;
+  --impactGradient: linear-gradient(114deg, rgba(1,75,40,.98) 0%, rgba(23,88,48,0.97) 20%, rgba(29,94,49,0.95) 30%, rgba(39,106,52,0.95) 40%, rgba(46,116,55,0.94) 70%, rgba(37,120,56,0.93) 100%);
+ 
+  /* still need to download montserrat to implement or will use default */
+  /*fonts*/
+  --montserrat: montserrat, sans-serif;
+}
+
+/* Global Headings */
+h1, .h1, h2, h3, h4, h5, h6, .headline { width: 100%; display: block; font-family: var(--montserrat); letter-spacing: 0.025em; }
+h1, .h1 { font-size: 3.875rem; font-weight: 500; color:var(--white); line-height: 1.3; }
+.mainContent h1 { color: var(--dkGreen); font-size: 2.625rem; font-weight: 600; line-height: 1.2; letter-spacing: normal; margin-bottom: 15px; }
+h2, .headline { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; color:var(--medGreen); line-height: 1.3; margin-bottom: 13px; }
+h3 { font-size: 1.125rem; font-weight: 500; color: var(--dkGray); line-height: 1.3; margin-bottom: 11px; }
+.two h3:first-child { margin-bottom: 18px; }
+h4 { font-size: 1.063rem; color: var(--dkGray); line-height: 1.3; font-weight: 500; margin-bottom: 11px; }
+h5 { font-size: 1rem; color: var(--dkGray); line-height: 1.3; font-weight: 500; margin-bottom: 11px; }
+h6 { font-size: .9rem; color: var(--dkGray); line-height: 1.3; font-weight: 500; margin-bottom: 11px; }
+
+
+.yellowText { color: var(--yellow); }
+
+/* Global Content */
+a { color: var(--dkGreen); }
+.highlight-text a { color:var(--white); }
+
+body {
+    margin: 0;
+}
+
+header {
+    width: 100%;
+    background-color: var(--dkGreen);
+}
+
+.wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4px 20px;
+}
+
+
+/* Our Content begins here */
+/* Positions items in the logo strip beside each other with a
+   50-pixel gap and vertically centers them in relation to the logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+/* creates a white teext class similar to MSSU's yellowText */
+.whiteText {
+    color: var(--white);
+}
+
+/* Positions footer consistently on each page */
+footer {
+    margin-left: 20px;                /* space to left of footer */
+    margin-right: 20px;               /* space to right of footer */
+}
+
+/* button positioning */
+.lostFoundButtons {
+    display: flex;                    /* buttons sit next to each other */
+    gap: 20px;                        /* space between buttons */
+    justify-content: center;          /* centers buttons horz on page */ 
+
+    margin-top: 40px;                 /* space above lost&found buttons */
+    margin-bottom: 40px;              /* space below lost&found buttons */
+}
+
+.policeLogin {
+    display: flex;                    /* use flexbox for positioning */ 
+    justify-content: center;          /* centers button horz on page */ 
+
+    margin-top: 40px;                 /* space above Police Login */ 
+    margin-bottom: 40px;              /* space below Police Login */ 
+}
+
+/* button appearance */
+.lostFoundButtons button,
+.policeLogin button {
+    width: 250px;                     /* makes all main buttons the same width */
+    padding: 15px;                    /* adds space between button text and border */
+
+    background-color: var(--white);   /* white button background */
+    color: var(--dkGray);             /* dark gray button text */
+
+    border: 2px solid var(--yellow);  /* 2px MSSU yellow border around button */
+    border-radius: 40px;              /* rounds corners to create pill shape */
+
+    font-family: var(--montserrat);   /* uses MSSU-style Montserrat font - not implemented yet */
+    font-size: 18px;                  /* sets button text size */
+    font-weight: 700;                 /* makes button text bold */
+    text-transform: uppercase;        /* capitalizes all button text */
+}
+
+/* Positions the main content of the Found Item page */
+.foundBody { 
+    margin-left: 40px;                /* space to left of Found body */ 
+} 
+
+/* Sets the Found Item page heading to MSSU dark green */
+.foundBody h2 { 
+    color: var(--dkGreen);            /* dark green heading text */
+}
+
+/* Positions the main content of the Lost Item page */
+.lostBody {
+    margin-left: 40px;                /* same left inset as the Found page */
+    text-align: left;                 /* keep labels, fields, and list on the left */
+}
+
+/* Sets the Lost Item page heading to MSSU dark green */
+.lostBody h2 {
+    color: var(--dkGreen);            /* dark green heading text */
+    text-align: left;
+}
+
+.lostBody form,
+.lostBody p,
+.lostBody label,
+.lostBody input,
+.lostBody textarea,
+.lostBody button,
+.lostBody ol {
+    text-align: left;
+}
+
+/* Recently found list under the lost report */
+.foundList {
+    color: var(--dkGray);
+    line-height: 1.6;
+    max-width: 720px;
+    padding-left: 20px;               /* keep the numbers beside the left edge */
+}
+
+/* Campus police desk uses the same left alignment as lost and found */
+.adminBody {
+    margin-left: 40px;                /* same left inset as the Found page */
+    margin-right: 40px;
+    text-align: left;
+}
+
+.adminBody h2 {
+    color: var(--dkGreen);            /* dark green heading text */
+    text-align: left;
+}
+
+.adminBody form,
+.adminBody p,
+.adminBody label,
+.adminBody input,
+.adminBody textarea,
+.adminBody button,
+.adminBody ol {
+    text-align: left;
+}
+
+/* Layout for form + illustration on lost/found pages */
+.form-with-image {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.form-section {
+  flex: 1 1 420px;
+  max-width: 520px;
+}
+
+.image-section {
+  flex: 0 1 380px;
+}
+
+.report-illustration {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.results-table-wrapper {
+  overflow-x: auto;
+  margin-top: 15px;
+  max-width: 100%;
+}
+
+.reports-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+.reports-table th,
+.reports-table td {
+  border: 1px solid #ddd;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  max-width: 220px;
+  word-wrap: break-word;
+}
+
+.reports-table th {
+  background-color: var(--dkGreen);
+  color: var(--white);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+.reports-table tbody tr:hover {
+  background-color: #fff8dc;          /* soft yellow highlight */
+  cursor: pointer;
+}
+
+.edit-btn {
+  display: inline-block;
+  padding: 6px 12px;
+  background: var(--yellow);
+  color: var(--dkGray);
+  text-decoration: none;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 1px solid var(--dkGreen);
+}
+
+.edit-btn:hover {
+  background: #e6c034;
+}

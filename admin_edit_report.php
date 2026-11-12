@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'db.php';
+require_once __DIR__ . '/php/dbConnect.php';
 
 if (empty($_SESSION['admin_id'])) {
     header('Location: admin.html');
@@ -17,11 +17,14 @@ if ($reportId <= 0) {
 }
 
 // Load dropdowns
-$categories = $pdo->query("SELECT category_id, category_name FROM categories ORDER BY category_name")->fetchAll();
-$locations  = $pdo->query("SELECT location_id, location_name FROM locations ORDER BY location_name")->fetchAll();
+$categoriesResult = mysqli_query($conn, "SELECT category_id, category_name FROM categories ORDER BY category_name");
+$categories = mysqli_fetch_all($categoriesResult, MYSQLI_ASSOC);
+
+$locationsResult = mysqli_query($conn, "SELECT location_id, location_name FROM locations ORDER BY location_name");
+$locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
 // Load existing report
-$stmt = $pdo->prepare("
+$stmt = mysqli_prepare($conn, "
     SELECT r.*, c.category_name, l.location_name,
            u.first_name, u.last_name
     FROM reports r
@@ -30,8 +33,10 @@ $stmt = $pdo->prepare("
     LEFT JOIN users u ON r.user_id = u.user_id
     WHERE r.report_id = ?
 ");
-$stmt->execute([$reportId]);
-$report = $stmt->fetch();
+mysqli_stmt_bind_param($stmt, 'i', $reportId);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+$report = mysqli_fetch_assoc($result);
 if (!$report) {
     die('Report not found.');
 }
@@ -39,7 +44,7 @@ if (!$report) {
 // Handle update
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_report'])) {
     try {
-        $pdo->beginTransaction();
+        mysqli_begin_transaction($conn);
 
         // Build detailed change list for the audit note
         $changes = [];
@@ -115,7 +120,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_report'])) {
             ? 'No changes detected'
             : 'Updated: ' . implode('; ', $changes);
 
-        $stmt = $pdo->prepare("
+        // Prepare values for update
+        $identifyingDetails = trim($_POST['identifying_details'] ?? '') ?: null;
+        $locationText       = trim($_POST['location_text'] ?? '') ?: null;
+        $verificationInfo   = trim($_POST['verification_info'] ?? '') ?: null;
+        $notes              = trim($_POST['notes'] ?? '') ?: null;
+        $description        = trim($_POST['description']);
+
+        // Convert datetime-local format to MySQL DATETIME
+        $incidentDate = null;
+        $rawDate = $_POST['incident_date'] ?? '';
+
+        if (!empty($rawDate)) {
+            // Turn "2026-11-11T10:15" into "2026-11-11 10:15:00"
+            $cleanDate = str_replace('T', ' ', $rawDate);
+            if (strlen($cleanDate) === 16) {          // missing seconds
+                $cleanDate .= ':00';
+            }
+            $incidentDate = $cleanDate;
+        }
+
+        $stmt = mysqli_prepare($conn, "
             UPDATE reports SET
                 report_type = ?,
                 category_id = ?,
@@ -131,41 +156,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_report'])) {
                 notes = ?
             WHERE report_id = ?
         ");
-        $stmt->execute([
-            $_POST['report_type'],
-            $_POST['category_id'],
-            trim($_POST['description']),
-            trim($_POST['identifying_details']) ?: null,
-            $_POST['incident_date'] ?: null,
-            $_POST['location_id'],
-            trim($_POST['location_text']) ?: null,
-            $_POST['submitted_by'],
-            $_POST['property_holder'],
-            $_POST['status'],
-            trim($_POST['verification_info']) ?: null,
-            trim($_POST['notes']) ?: null,
-            $reportId
-        ]);
+        mysqli_stmt_bind_param($stmt, 'sisssissssssi', 
+            $_POST['report_type'], $_POST['category_id'], $description, $identifyingDetails,
+            $incidentDate, $_POST['location_id'], $locationText, $_POST['submitted_by'],
+            $_POST['property_holder'], $_POST['status'], $verificationInfo, $notes, $reportId
+        );
+        mysqli_stmt_execute($stmt);
 
         // Log the edit with old → new values + claimer info
-        $stmt = $pdo->prepare("
+        $stmt = mysqli_prepare($conn, "
             INSERT INTO report_actions (
                 report_id, admin_id, function_name, action_notes, claimer_name, claimer_email
             ) VALUES (?, ?, 'edit report', ?, ?, ?)
         ");
-        $stmt->execute([
-            $reportId,
-            $adminId,
-            $actionNote,
-            trim($_POST['claimer_name'] ?? '') ?: null,
-            trim($_POST['claimer_email'] ?? '') ?: null
-        ]);
+        $claimerName = trim($_POST['claimer_name'] ?? '') ?: null;
+        $claimerEmail = trim($_POST['claimer_email'] ?? '') ?: null;
+        mysqli_stmt_bind_param($stmt, 'iisss', $reportId, $adminId, $actionNote, $claimerName, $claimerEmail);
+        mysqli_stmt_execute($stmt);
 
-        $pdo->commit();
+        mysqli_commit($conn);
         $message = 'Report updated successfully.';
 
         // Reload fresh data
-        $stmt = $pdo->prepare("
+        $stmt = mysqli_prepare($conn, "
             SELECT r.*, c.category_name, l.location_name, u.first_name, u.last_name
             FROM reports r
             JOIN categories c ON r.category_id = c.category_id
@@ -173,11 +186,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_report'])) {
             LEFT JOIN users u ON r.user_id = u.user_id
             WHERE r.report_id = ?
         ");
-        $stmt->execute([$reportId]);
-        $report = $stmt->fetch();
+        mysqli_stmt_bind_param($stmt, 'i', $reportId);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+        $report = mysqli_fetch_assoc($result);
     } catch (Exception $e) {
-        $pdo->rollBack();
-        $message = 'Error updating report.';
+        mysqli_rollback($conn);
+        $message = 'Error updating report: ' . $e->getMessage();
     }
 }
 ?>

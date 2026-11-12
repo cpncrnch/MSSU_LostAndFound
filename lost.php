@@ -4,14 +4,17 @@
  * Populates category and location dropdowns from the database
  * and shows the last 10 found reports.
  */
-require 'db.php';
+require_once __DIR__ . '/php/dbConnect.php';
 
 // Load categories and locations for the dropdowns
-$categories = $pdo->query("SELECT category_id, category_name FROM categories ORDER BY category_name")->fetchAll();
-$locations  = $pdo->query("SELECT location_id, location_name FROM locations ORDER BY location_name")->fetchAll();
+$categoriesResult = mysqli_query($conn, "SELECT category_id, category_name FROM categories ORDER BY category_name");
+$categories = mysqli_fetch_all($categoriesResult, MYSQLI_ASSOC);
+
+$locationsResult = mysqli_query($conn, "SELECT location_id, location_name FROM locations ORDER BY location_name");
+$locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
 // Last 10 found reports for the public list
-$recentFound = $pdo->query("
+$recentFoundResult = mysqli_query($conn, "
     SELECT r.description, l.location_name, r.incident_date
     FROM reports r
     JOIN locations l ON r.location_id = l.location_id
@@ -19,7 +22,8 @@ $recentFound = $pdo->query("
       AND r.status NOT IN ('returned', 'expired', 'disposed')
     ORDER BY r.incident_date DESC, r.report_id DESC
     LIMIT 10
-")->fetchAll();
+");
+$recentFound = mysqli_fetch_all($recentFoundResult, MYSQLI_ASSOC);
 ?>
 <!--
 Command Line Vets
@@ -41,7 +45,6 @@ M, W 10:00 - 10:50 a.m.
   <link href="images/favicon.ico" rel="icon" type="image/x-icon">
 
   <style>
-    /* Force textarea text to start at the top */
     textarea {
       vertical-align: top;
     }
@@ -239,7 +242,6 @@ M, W 10:00 - 10:50 a.m.
   </footer>
 
   <script>
-    // Show/hide the "Other" text boxes
     document.getElementById('category').addEventListener('change', function () {
       document.getElementById('categoryOtherBox').style.display = this.value === 'other' ? 'block' : 'none';
     });
@@ -247,7 +249,6 @@ M, W 10:00 - 10:50 a.m.
       document.getElementById('locationOtherBox').style.display = this.value === 'other' ? 'block' : 'none';
     });
 
-    // Show only one search form at a time
     function showForm(formId) {
       document.getElementById('myReportsForm').style.display = 'none';
       document.getElementById('searchForm').style.display = 'none';

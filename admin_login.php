@@ -4,7 +4,7 @@
  * Checks the admins table and starts a session.
  */
 session_start();
-require 'db.php';
+require_once __DIR__ . '/php/dbConnect.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: admin.html');
@@ -20,9 +20,11 @@ if (empty($email) || empty($password)) {
 }
 
 try {
-    $stmt = $pdo->prepare("SELECT * FROM admins WHERE email = ? AND active = 1");
-    $stmt->execute([$email]);
-    $admin = $stmt->fetch();
+    $stmt = mysqli_prepare($conn, "SELECT * FROM admins WHERE email = ? AND active = 1");
+    mysqli_stmt_bind_param($stmt, 's', $email);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $admin = mysqli_fetch_assoc($result);
 
     if ($admin && password_verify($password, $admin['password_hash'])) {
         $_SESSION['admin_id'] = $admin['admin_id'];

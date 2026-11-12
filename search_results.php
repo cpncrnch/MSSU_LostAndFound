@@ -1,5 +1,5 @@
 <?php
-require 'db.php';
+require_once __DIR__ . '/php/dbConnect.php';
 
 $searchType = $_GET['search_type'] ?? '';
 $results = [];
@@ -8,7 +8,7 @@ $title = 'Search Results';
 if ($searchType === 'my_reports') {
     $email = trim($_GET['email'] ?? '');
     if ($email) {
-        $stmt = $pdo->prepare("
+        $stmt = mysqli_prepare($conn, "
             SELECT r.report_id, r.report_type, r.description, r.incident_date,
                    r.status, r.property_holder, l.location_name, c.category_name
             FROM reports r
@@ -18,8 +18,10 @@ if ($searchType === 'my_reports') {
             WHERE u.email = ?
             ORDER BY r.incident_date DESC
         ");
-        $stmt->execute([$email]);
-        $results = $stmt->fetchAll();
+        mysqli_stmt_bind_param($stmt, 's', $email);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+        $results = mysqli_fetch_all($result, MYSQLI_ASSOC);
         $title = 'My Reports';
     }
 } elseif ($searchType === 'general') {
@@ -32,28 +34,37 @@ if ($searchType === 'my_reports') {
         WHERE 1=1
     ";
     $params = [];
+    $types = '';
 
     if (!empty($_GET['category_id'])) {
         $sql .= " AND r.category_id = ?";
         $params[] = $_GET['category_id'];
+        $types .= 'i';
     }
     if (!empty($_GET['description'])) {
         $sql .= " AND r.description LIKE ?";
         $params[] = '%' . trim($_GET['description']) . '%';
+        $types .= 's';
     }
     if (!empty($_GET['date'])) {
         $sql .= " AND DATE(r.incident_date) = ?";
         $params[] = $_GET['date'];
+        $types .= 's';
     }
     if (!empty($_GET['location_id'])) {
         $sql .= " AND r.location_id = ?";
         $params[] = $_GET['location_id'];
+        $types .= 'i';
     }
     $sql .= " ORDER BY r.incident_date DESC LIMIT 50";
 
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute($params);
-    $results = $stmt->fetchAll();
+    $stmt = mysqli_prepare($conn, $sql);
+    if (!empty($params)) {
+        mysqli_stmt_bind_param($stmt, $types, ...$params);
+    }
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $results = mysqli_fetch_all($result, MYSQLI_ASSOC);
     $title = 'Search Results';
 }
 ?>

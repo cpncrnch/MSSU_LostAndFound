@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'db.php';
+require_once __DIR__ . '/php/dbConnect.php';
 
 if (empty($_SESSION['admin_id'])) {
     header('Location: admin.html');
@@ -13,8 +13,11 @@ $statusMessage = '';
 $searchResults = [];
 
 // Load dropdown data
-$categories = $pdo->query("SELECT category_id, category_name FROM categories ORDER BY category_name")->fetchAll();
-$locations  = $pdo->query("SELECT location_id, location_name FROM locations ORDER BY location_name")->fetchAll();
+$categoriesResult = mysqli_query($conn, "SELECT category_id, category_name FROM categories ORDER BY category_name");
+$categories = mysqli_fetch_all($categoriesResult, MYSQLI_ASSOC);
+
+$locationsResult = mysqli_query($conn, "SELECT location_id, location_name FROM locations ORDER BY location_name");
+$locations = mysqli_fetch_all($locationsResult, MYSQLI_ASSOC);
 
 // Handle generate report submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_report'])) {
@@ -29,22 +32,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_report'])) {
 
     if ($valid) {
         try {
-            $pdo->beginTransaction();
+            mysqli_begin_transaction($conn);
 
             // Resolve category
             $categoryId = $_POST['category_id'];
             if ($categoryId === 'other') {
                 $otherCat = trim($_POST['category_other'] ?? '');
                 if ($otherCat === '') throw new Exception('Category name required.');
-                $stmt = $pdo->prepare("SELECT category_id FROM categories WHERE category_name = ?");
-                $stmt->execute([$otherCat]);
-                $row = $stmt->fetch();
+                $stmt = mysqli_prepare($conn, "SELECT category_id FROM categories WHERE category_name = ?");
+                mysqli_stmt_bind_param($stmt, 's', $otherCat);
+                mysqli_stmt_execute($stmt);
+                $result = mysqli_stmt_get_result($stmt);
+                $row = mysqli_fetch_assoc($result);
                 if ($row) {
                     $categoryId = $row['category_id'];
                 } else {
-                    $stmt = $pdo->prepare("INSERT INTO categories (category_name) VALUES (?)");
-                    $stmt->execute([$otherCat]);
-                    $categoryId = $pdo->lastInsertId();
+                    $stmt = mysqli_prepare($conn, "INSERT INTO categories (category_name) VALUES (?)");
+                    mysqli_stmt_bind_param($stmt, 's', $otherCat);
+                    mysqli_stmt_execute($stmt);
+                    $categoryId = mysqli_insert_id($conn);
                 }
             }
 
@@ -53,15 +59,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_report'])) {
             if ($locationId === 'other') {
                 $otherLoc = trim($_POST['location_other'] ?? '');
                 if ($otherLoc === '') throw new Exception('Location name required.');
-                $stmt = $pdo->prepare("SELECT location_id FROM locations WHERE location_name = ?");
-                $stmt->execute([$otherLoc]);
-                $row = $stmt->fetch();
+                $stmt = mysqli_prepare($conn, "SELECT location_id FROM locations WHERE location_name = ?");
+                mysqli_stmt_bind_param($stmt, 's', $otherLoc);
+                mysqli_stmt_execute($stmt);
+                $result = mysqli_stmt_get_result($stmt);
+                $row = mysqli_fetch_assoc($result);
                 if ($row) {
                     $locationId = $row['location_id'];
                 } else {
-                    $stmt = $pdo->prepare("INSERT INTO locations (location_name) VALUES (?)");
-                    $stmt->execute([$otherLoc]);
-                    $locationId = $pdo->lastInsertId();
+                    $stmt = mysqli_prepare($conn, "INSERT INTO locations (location_name) VALUES (?)");
+                    mysqli_stmt_bind_param($stmt, 's', $otherLoc);
+                    mysqli_stmt_execute($stmt);
+                    $locationId = mysqli_insert_id($conn);
                 }
             }
 
@@ -71,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_report'])) {
             $incidentDate = $timeFound ? ($dateFound . ' ' . $timeFound . ':00') : ($dateFound . ' 00:00:00');
 
             // Insert report
-            $stmt = $pdo->prepare("
+            $stmt = mysqli_prepare($conn, "
                 INSERT INTO reports (
                     report_type, category_id, description, identifying_details,
                     incident_date, location_id, location_text, user_id,
@@ -82,28 +91,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate_report'])) {
                     'police', 'police', 'open', ?
                 )
             ");
-            $stmt->execute([
-                $categoryId,
-                trim($_POST['description']),
-                trim($_POST['identifying_details'] ?? '') ?: null,
-                $incidentDate,
-                $locationId,
-                trim($_POST['location_text'] ?? '') ?: null,
-                trim($_POST['notes'] ?? '') ?: null
-            ]);
-            $reportId = $pdo->lastInsertId();
+            $identifyingDetails = trim($_POST['identifying_details'] ?? '') ?: null;
+            $locationText = trim($_POST['location_text'] ?? '') ?: null;
+            $notes = trim($_POST['notes'] ?? '') ?: null;
+            $description = trim($_POST['description']);
+            mysqli_stmt_bind_param($stmt, 'isssiss', 
+                $categoryId, $description, $identifyingDetails,
+                $incidentDate, $locationId, $locationText, $notes
+            );
+            mysqli_stmt_execute($stmt);
+            $reportId = mysqli_insert_id($conn);
 
             // Insert report action
-            $stmt = $pdo->prepare("
+            $stmt = mysqli_prepare($conn, "
                 INSERT INTO report_actions (report_id, admin_id, function_name)
                 VALUES (?, ?, 'create report')
             ");
-            $stmt->execute([$reportId, $adminId]);
+            mysqli_stmt_bind_param($stmt, 'ii', $reportId, $adminId);
+            mysqli_stmt_execute($stmt);
 
-            $pdo->commit();
+            mysqli_commit($conn);
             $statusMessage = 'Report created successfully.';
         } catch (Exception $e) {
-            $pdo->rollBack();
+            mysqli_rollback($conn);
             $statusMessage = 'Error creating report. Please try again.';
         }
     } else {
@@ -150,36 +160,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['do_search'])) {
         WHERE 1=1
     ";
     $params = [];
+    $types = '';
 
     if (!empty($_GET['category_id'])) {
         $sql .= " AND r.category_id = ?";
         $params[] = $_GET['category_id'];
+        $types .= 'i';
     }
     if (!empty($_GET['description'])) {
         $sql .= " AND r.description LIKE ?";
         $params[] = '%' . trim($_GET['description']) . '%';
+        $types .= 's';
     }
     if (!empty($_GET['date'])) {
         $sql .= " AND DATE(r.incident_date) = ?";
         $params[] = $_GET['date'];
+        $types .= 's';
     }
     if (!empty($_GET['location_id'])) {
         $sql .= " AND r.location_id = ?";
         $params[] = $_GET['location_id'];
+        $types .= 'i';
     }
     if (!empty($_GET['report_type'])) {
         $sql .= " AND r.report_type = ?";
         $params[] = $_GET['report_type'];
+        $types .= 's';
     }
     if (!empty($_GET['status'])) {
         $sql .= " AND r.status = ?";
         $params[] = $_GET['status'];
+        $types .= 's';
     }
 
     $sql .= " ORDER BY r.incident_date DESC LIMIT 100";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute($params);
-    $searchResults = $stmt->fetchAll();
+    $stmt = mysqli_prepare($conn, $sql);
+    if (!empty($params)) {
+        mysqli_stmt_bind_param($stmt, $types, ...$params);
+    }
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $searchResults = mysqli_fetch_all($result, MYSQLI_ASSOC);
 }
 ?>
 <!--

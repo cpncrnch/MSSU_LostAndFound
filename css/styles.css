@@ -8,140 +8,108 @@ M, W 10:00 - 10:50 a.m.
 
 /*
 As this webpage is being designed to mimic MSSU's image and functionality,
-we have adopted the same coloring, heading, and other structures to match.
-The following information was adapted from MSSU's main landing web page:
+colors and header styling adapted from MSSU's main landing website:
 */
 
-/* Not Sure what exactly we need to keep for that same look? */
+/* Shared styles for all project pages. */
 
-/* Variables */
+/* shared colors and font */
 :root {
-  /*colors*/
   --white: #ffffff;
   --yellow: #F6CF3C;
   --dkGreen: #014B28;
   --medGreen: #026A37;
   --dkGray: #212121;
-  --medGray: #707070;
-  --impactGradient: linear-gradient(114deg, rgba(1,75,40,.98) 0%, rgba(23,88,48,0.97) 20%, rgba(29,94,49,0.95) 30%, rgba(39,106,52,0.95) 40%, rgba(46,116,55,0.94) 70%, rgba(37,120,56,0.93) 100%);
- 
-  /* still need to download montserrat to implement or will use default */
-  /*fonts*/
-  --montserrat: montserrat, sans-serif;
+
+  /* preferred font; sans-serif when Montserrat unavailable */
+  /* declaring font does not download it */
+  --montserrat: Montserrat, sans-serif;
 }
 
-/* Global Headings */
-h1, .h1, h2, h3, h4, h5, h6, .headline { width: 100%; display: block; font-family: var(--montserrat); letter-spacing: 0.025em; }
-h1, .h1 { font-size: 3.875rem; font-weight: 500; color:var(--white); line-height: 1.3; }
-.mainContent h1 { color: var(--dkGreen); font-size: 2.625rem; font-weight: 600; line-height: 1.2; letter-spacing: normal; margin-bottom: 15px; }
-h2, .headline { font-size: 1.5rem; font-weight: 700; text-transform: uppercase; color:var(--medGreen); line-height: 1.3; margin-bottom: 13px; }
-h3 { font-size: 1.125rem; font-weight: 500; color: var(--dkGray); line-height: 1.3; margin-bottom: 11px; }
-.two h3:first-child { margin-bottom: 18px; }
-h4 { font-size: 1.063rem; color: var(--dkGray); line-height: 1.3; font-weight: 500; margin-bottom: 11px; }
-h5 { font-size: 1rem; color: var(--dkGray); line-height: 1.3; font-weight: 500; margin-bottom: 11px; }
-h6 { font-size: .9rem; color: var(--dkGray); line-height: 1.3; font-weight: 500; margin-bottom: 11px; }
-
-
-.yellowText { color: var(--yellow); }
-
-/* Global Content */
-a { color: var(--dkGreen); }
-.highlight-text a { color:var(--white); }
-
+/* remove default browser page margins */
 body {
-    margin: 0;
+  margin: 0;
 }
 
-header {
-    width: 100%;
-    background-color: var(--dkGreen);
+/* shared heading appearance */
+h1, h2, h3, h4, h5, h6 {
+  display: block;                     /* separate heading block */
+  width: 100%;                        /* fill containing width */
+  font-family: var(--montserrat);     /* shared heading font */
+  letter-spacing: 0.025em;            /* slight character spacing */
 }
 
-.wrapper {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 4px 20px;
+/* main section headings */
+h2 {
+  font-size: 1.5rem;                  /* relative to root font size */
+  font-weight: 700;                   /* bold heading */
+  text-transform: uppercase;          /* display capital letters */
+  color: var(--medGreen);
+  line-height: 1.3;                   /* line height relative to font */
+  margin-bottom: 13px;                /* space below heading */
 }
 
-
-/* Our Content begins here */
-/* Positions items in the logo strip beside each other with a
-   50-pixel gap and vertically centers them in relation to the logo */
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 50px;
+/* default link color */
+a {
+  color: var(--dkGreen);
 }
 
-/* creates a white teext class similar to MSSU's yellowText */
+/* reusable text colors */
+.yellowText {
+  color: var(--yellow);
+}
+
 .whiteText {
-    color: var(--white);
+  color: var(--white);
 }
 
-/* Positions footer consistently on each page */
+/* full-width header strip */
+header {
+  width: 100%;
+  background-color: var(--dkGreen);
+}
+
+/* centered header content */
+.wrapper {
+  max-width: 1200px;                  /* limit header content width */
+  margin: 0 auto;                     /* center horizontally */
+  padding: 4px 20px;                  /* vertical, horizontal space */
+}
+
+/* logo, page title and faux-site notice */
+.logo {
+  display: flex;                      /* arrange children in a row */
+  align-items: center;                /* center children vertically */
+  gap: 50px;                          /* space between children */
+}
+
+/* shared footer side spacing */
+/* footer follows content; not fixed to screen bottom */
 footer {
-    margin-left: 20px;                /* space to left of footer */
-    margin-right: 20px;               /* space to right of footer */
+  margin-left: 20px;
+  margin-right: 20px;
 }
 
-/* button positioning */
-.lostFoundButtons {
-    display: flex;                    /* buttons sit next to each other */
-    gap: 20px;                        /* space between buttons */
-    justify-content: center;          /* centers buttons horz on page */ 
-
-    margin-top: 40px;                 /* space above lost&found buttons */
-    margin-bottom: 40px;              /* space below lost&found buttons */
+/* Found page heading color */
+/* Found layout handled in found.css */
+.foundBody h2 {
+  color: var(--dkGreen);
 }
 
-.policeLogin {
-    display: flex;                    /* use flexbox for positioning */ 
-    justify-content: center;          /* centers button horz on page */ 
-
-    margin-top: 40px;                 /* space above Police Login */ 
-    margin-bottom: 40px;              /* space below Police Login */ 
-}
-
-/* button appearance */
-.lostFoundButtons button,
-.policeLogin button {
-    width: 250px;                     /* makes all main buttons the same width */
-    padding: 15px;                    /* adds space between button text and border */
-
-    background-color: var(--white);   /* white button background */
-    color: var(--dkGray);             /* dark gray button text */
-
-    border: 2px solid var(--yellow);  /* 2px MSSU yellow border around button */
-    border-radius: 40px;              /* rounds corners to create pill shape */
-
-    font-family: var(--montserrat);   /* uses MSSU-style Montserrat font - not implemented yet */
-    font-size: 18px;                  /* sets button text size */
-    font-weight: 700;                 /* makes button text bold */
-    text-transform: uppercase;        /* capitalizes all button text */
-}
-
-/* Positions the main content of the Found Item page */
-.foundBody { 
-    margin-left: 40px;                /* space to left of Found body */ 
-} 
-
-/* Sets the Found Item page heading to MSSU dark green */
-.foundBody h2 { 
-    color: var(--dkGreen);            /* dark green heading text */
-}
-
-/* Positions the main content of the Lost Item page */
+/* Lost page content spacing */
 .lostBody {
-    margin-left: 40px;                /* same left inset as the Found page */
-    text-align: left;                 /* keep labels, fields, and list on the left */
+  margin-left: 40px;                  /* inset content from left edge */
+  text-align: left;
 }
 
-/* Sets the Lost Item page heading to MSSU dark green */
+/* Lost page headings */
 .lostBody h2 {
-    color: var(--dkGreen);            /* dark green heading text */
-    text-align: left;
+  color: var(--dkGreen);
+  text-align: left;
 }
 
+/* text inside Lost page controls and containers */
+/* text-align changes text alignment, not control position */
 .lostBody form,
 .lostBody p,
 .lostBody label,
@@ -149,29 +117,37 @@ footer {
 .lostBody textarea,
 .lostBody button,
 .lostBody ol {
-    text-align: left;
+  text-align: left;
 }
 
-/* Recently found list under the lost report */
+/* found-item lists and public search results */
 .foundList {
-    color: var(--dkGray);
-    line-height: 1.6;
-    max-width: 720px;
-    padding-left: 20px;               /* keep the numbers beside the left edge */
+  color: var(--dkGray);
+  line-height: 1.6;                   /* spacing between text lines */
+  max-width: 720px;                   /* limit list width */
+  padding-left: 20px;                 /* room for list numbers */
 }
 
-/* Campus police desk uses the same left alignment as lost and found */
+/* administrator page content spacing */
 .adminBody {
-    margin-left: 40px;                /* same left inset as the Found page */
-    margin-right: 40px;
-    text-align: left;
+  margin-left: 40px;
+  margin-right: 40px;
+  text-align: left;
 }
 
+/* administrator page headings */
 .adminBody h2 {
-    color: var(--dkGreen);            /* dark green heading text */
-    text-align: left;
+  color: var(--dkGreen);
+  text-align: left;
 }
 
+/* larger home navigation link */
+.homeLink {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* text inside administrator controls and containers */
 .adminBody form,
 .adminBody p,
 .adminBody label,
@@ -179,9 +155,10 @@ footer {
 .adminBody textarea,
 .adminBody button,
 .adminBody ol {
-    text-align: left;
+  text-align: left;
 }
 
+/* Zach Lost illustration & report table styles */
 /* Layout for form + illustration on lost/found pages */
 .form-with-image {
   display: flex;

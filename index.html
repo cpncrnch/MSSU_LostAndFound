@@ -1,5 +1,5 @@
 <!--
-Command Line
+Command Line Vets
 Brian Brown, S00709110
 Zach Solomon, 
 Dr. Bhavana Bhardwaj
@@ -18,6 +18,9 @@ M, W 10:00 - 10:50 a.m.
   <!-- CSS style page link -->
   <link rel="stylesheet" type="text/css" href="css/styles.css">
 
+  <!-- indexpage card styles -->
+  <link rel="stylesheet" href="css/index.css">
+
   <!-- Tab favicon adapted from MSSU's Webpage: https://www.mssu.edu/ -->
   <link href="images/favicon.ico" rel="icon" type="image/x-icon">
 </head>
@@ -30,7 +33,7 @@ M, W 10:00 - 10:50 a.m.
   <header>
     <div class="wrapper">
       <div class = "logo">
-        <!-- NOTE: Link to main home page. -->
+        <!-- NOTE: Link to main index page. -->
         <a href="https://www.mssu.edu/">
           <img alt="Missouri Southern State University" src="images/header-logo.png" height="82" width="240">
         </a>
@@ -44,39 +47,38 @@ M, W 10:00 - 10:50 a.m.
     </div>
   </header>
 
-  <!-- Main body -->
+  <!-- public page choices -->
+  <main class="indexChoices" aria-label="Lost and found options">
 
-  <div class="lostFoundButtons">
-    <button onclick="window.location.href='lost.html'">
-        I LOST ...
-    </button>
+    <!-- entire card links to Lost page -->
+    <a class="indexCard" href="lost.php">
+      <!-- decorative image; label supplies link name -->
+      <img src="images/lost-student.png" alt="" width="280" height="280">
+      <!-- editable HTML label -->
+      <span class="indexCardLabel">I LOST SOMETHING</span>
+      <span class="indexCardDescription">Missing something? Search found items or report your loss.</span>
+    </a>
 
-    <button onclick="window.location.href='found.html'">
-      I FOUND ...
-    </button>
-  </div>
+    <!-- entire card links to Found page -->
+    <a class="indexCard" href="found.php">
+      <img src="images/found-student.png" alt="" width="280" height="280">
+      <span class="indexCardLabel">I FOUND SOMETHING</span>
+      <span class="indexCardDescription">Help it find its way home. Report an item you found.</span>
+    </a>
 
-<div class="policeLogin">
-    <button onclick="window.location.href='policeLogin.html'">
-        Campus Police Login
-    </button>
-</div>
+  </main>
 
-
-
-
-
-
-
-
-
-
+  <!-- short overview below the cards -->
+  <section class="indexHowItWorks" aria-labelledby="howItWorksTitle">
+    <h2 id="howItWorksTitle">How it works</h2>
+    <p>Report an item &middot; Search for a match &middot; Arrange its return</p>
+  </section>
 
   <!-- bottom of page copyright and acknowledgement footer -->
   <footer>
     <p>&copy; 2026.<br>
       This page was developed for the Fall 2026 CIS 340 Website Administration II class
-      by the Command Line Vets, Zach Solomon & Brian Brown. All rights reserved.</p>
+      by the Command Line Vets: Zach Solomon & Brian Brown. All rights reserved.</p>
   </footer>
 
 </body>

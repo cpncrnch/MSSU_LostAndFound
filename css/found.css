@@ -1,0 +1,100 @@
+/* Found page styles; shared header/footer in styles.css */
+
+/* form and illustration container */
+.foundLayout {
+  display: flex;              /* columns side by side */
+  align-items: flex-start;    /* align column tops */
+  gap: 30px;                  /* space between columns */
+  margin: 0 auto;             /* center container */
+  padding: 24px 30px;         /* inside space: vertical, horizontal */
+  max-width: 1200px;          /* limit page content width */
+  box-sizing: border-box;     /* include padding/border in width */
+}
+
+/* form column */
+.foundLayout .foundFormColumn {
+  flex: 1 1 450px;            /* grow, shrink, starting width */
+  min-width: 0;               /* allow shrinking below content width */
+}
+
+/* nonclickable illustration column */
+.foundLayout .foundIllustration {
+  flex: 1 1 480px;            /* grow, shrink, starting width */
+  min-width: 0;               /* allow column to shrink */
+  padding-top: 70px;          /* lower image within column */
+}
+
+/* illustration sizing */
+.foundIllustration img {
+  display: block;             /* remove inline-image baseline gap */
+  width: 100%;                /* fill illustration column */
+  height: auto;               /* preserve image proportions */
+}
+
+/* form controls inside Found layout */
+.foundLayout input,
+.foundLayout select,
+.foundLayout textarea {
+  max-width: 100%;            /* limit controls to container width */
+  box-sizing: border-box;     /* include padding/border in width */
+}
+
+/* elements with HTML hidden attribute */
+.foundLayout [hidden] {
+  display: none;              /* hide element and its layout space */
+}
+
+/* space between dropdown & Other entry */
+#otherCategoryBox,
+#otherLocationBox {
+  padding-top: 10px;
+}
+
+/* report verification popup */
+.foundReview {
+  max-width: 500px;           /* limit popup content width */
+  width: calc(100% - 60px);   /* leave room around popup */
+  max-height: 85vh;           /* limit height to 85% of viewport */
+  overflow: auto;             /* scroll when content exceeds limits */
+  overflow-wrap: anywhere;    /* wrap long text, including emails */
+}
+
+/* buttons inside verification popup */
+.foundReview button {
+  margin-right: 6px;          /* space after each button */
+}
+
+/* textarea alignment beside Notes label */
+#notes {
+  vertical-align: top;        /* align box top with line top */
+}
+
+/* empty dropdown status paragraphs */
+#categoryStatus:empty,
+#locationStatus:empty {
+  display: none;              /* remove empty messages and margins */
+}
+
+/* narrow-screen overrides: viewport 760px or less */
+@media (max-width: 760px) {
+
+  /* switch from columns to vertical layout */
+  .foundLayout {
+    flex-direction: column;   /* form above illustration */
+    padding: 20px;            /* equal inside space on all sides */
+  }
+
+  /* full-width stacked sections */
+  .foundLayout .foundFormColumn,
+  .foundLayout .foundIllustration {
+    flex: none;               /* disable flex growing/shrinking */
+    width: 100%;              /* fill available container width */
+  }
+
+  /* illustration below form */
+  .foundLayout .foundIllustration {
+    max-width: 480px;         /* limit image column width */
+    align-self: center;       /* center within vertical layout */
+    padding-top: 0;           /* remove desktop image offset */
+  }
+}

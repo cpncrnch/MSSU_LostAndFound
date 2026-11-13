@@ -1,75 +1,95 @@
 /*
 Command Line Vets
-Brian Brown, S00709110
-Zach Solomon,
-Dr. Bhavana Bhardwaj
+Zach Solomon
+Brian Brown
 CIS 0340 Website Administration II
-M, W 10:00 - 10:50 a.m.
 
-Browser stand-in for the individual found database.
-Finder held items are stored in the browser.
+found.js - Other inputs & report review only
+PHP renders choices & handles ordinary POST submission
 */
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('foundForm');
+  var category = document.getElementById('categoryFound');
+  var location = document.getElementById('locationFound');
+  var review = document.getElementById('foundReview');
+  var preview = document.getElementById('reportPreview');
+  var status = document.getElementById('foundStatus');
 
-// Browser storage key
-var FOUND_KEY = "mssuFoundReports";
-
-// Read saved records
-function readRows(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key)) || [];
-  } catch (err) {
-    return [];
+  // show & require Other input only when selected
+  function showOther(select, boxId, inputId) {
+    var other = select.value === '__other__';
+    document.getElementById(boxId).hidden = !other;
+    var input = document.getElementById(inputId);
+    input.disabled = !other;
+    input.required = other;
   }
-}
 
-// Save records
-function writeRows(key, rows) {
-  localStorage.setItem(key, JSON.stringify(rows));
-}
-
-// Collect and trim form values
-function formValues(form) {
-  var data = {};
-  var fields = new FormData(form);
-
-  fields.forEach(function (value, key) {
-    data[key] = String(value).trim();
+  category.addEventListener('change', function () {
+    showOther(category, 'otherCategoryBox', 'otherCategory');
+  });
+  location.addEventListener('change', function () {
+    showOther(location, 'otherLocationBox', 'otherLocation');
   });
 
-  return data;
-}
+  // restore Other visibility when PHP redisplays invalid entry
+  showOther(category, 'otherCategoryBox', 'otherCategory');
+  showOther(location, 'otherLocationBox', 'otherLocation');
 
-// Page setup
-document.addEventListener("DOMContentLoaded", function () {
-  var foundForm = document.getElementById("foundForm");
+  // visible name for review, selected ID still submitted by form
+  function selectedName(select, otherId) {
+    if (select.value === '__other__') {
+      return document.getElementById(otherId).value.trim();
+    }
+    return select.options[select.selectedIndex].text;
+  }
 
-  // Found report submission
-  foundForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    // Report fields
-    var data = formValues(event.target);
-    var report = {
-      description: data.itemDescription,
-      dateFound: data.dateFound,
-      location: data.locationFound,
-      notes: data.notes,
-      itemLocation: data.itemLocation,
-      contactName: data.contactName,
-      contactEmail: data.contactEmail
-    };
-
-    // Append and save report
-    var rows = readRows(FOUND_KEY);
-    rows.push(report);
-    writeRows(FOUND_KEY, rows);
-
-    // Submission confirmation
-    document.getElementById("foundStatus").textContent =
-      "Found item report saved.";
-
-    // Clear form
-    event.target.reset();
+  // browser validates required fields before submit event
+  form.addEventListener('submit', function (event) {
+    event.preventDefault(); // review before ordinary submission
+    status.textContent = '';
+    var holder = 'Finder';
+    if (document.getElementById('policeItem').checked) {
+      holder = 'Campus Police';
+    }
+    var fields = [
+      ['Category', selectedName(category, 'otherCategory')],
+      ['Item', form.elements.itemDescription.value.trim()],
+      ['Date Found', form.elements.dateFound.value],
+      ['Time Found', form.elements.timeFound.value || 'Not provided'],
+      ['Location', selectedName(location, 'otherLocation')],
+      ['Room / Specific Area', form.elements.locationDetails.value.trim() || 'Not provided'],
+      ['Notes', form.elements.notes.value.trim() || 'None'],
+      ['Property Holder', holder],
+      ['Name', form.elements.contactFirstName.value.trim() + ' ' +
+        form.elements.contactLastName.value.trim()],
+      ['Email', form.elements.contactEmail.value.trim()]
+    ];
+    preview.innerHTML = ''; // clear previous review paragraphs
+    fields.forEach(function (field) {
+      var line = document.createElement('p');
+      line.textContent = field[0] + ': ' + field[1];
+      preview.appendChild(line);
+    });
+    review.showModal();
   });
-});
 
+  document.getElementById('cancelReport').addEventListener('click', function () {
+    review.close();
+    status.textContent = 'Submission canceled. Nothing saved.';
+  });
+  document.getElementById('editReport').addEventListener('click', function () {
+    review.close();
+    form.elements.itemDescription.focus();
+  });
+
+  document.getElementById('confirmReport').addEventListener('click', function () {
+    // explicit validation before submit(), which skips submit event
+    if (!form.reportValidity()) {
+      review.close();
+      return;
+    }
+    document.getElementById('confirmReport').disabled = true;
+    // native form submission to action="found.php" method="post"
+    form.submit();
+  });
+}); // end page setup

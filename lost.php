@@ -65,7 +65,7 @@ M, W 10:00 - 10:50 a.m.
   </header>
 
   <div class="lostBody">
-    <p><a href="index.html">Lost &amp; Found Home</a></p>
+    <p><a class="homeLink" href="index.html">Lost &amp; Found Home</a></p>
     <h2>Report a Lost Item</h2>
 
     <div id="statusMessage"></div>
@@ -85,7 +85,7 @@ M, W 10:00 - 10:50 a.m.
 
     <div class="form-with-image">
       <div class="form-section">
-        <form action="submit_lost.php" method="POST">
+        <form action="php/submit_lost.php" method="POST">
 
           <label for="category">Category:</label>
           <select id="category" name="category_id" required>

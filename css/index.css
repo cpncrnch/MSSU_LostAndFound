@@ -1,0 +1,111 @@
+/* index page only; shared styles in styles.css */
+
+/* container for Lost and Found cards */
+.indexChoices {
+  display: flex;                  /* arrange cards in a row */
+  justify-content: center;        /* center cards horizontally */
+  flex-wrap: wrap;                /* move cards to next row when needed */
+  gap: 32px;                      /* space between cards */
+  padding: 40px 20px;             /* inside space: vertical, horizontal */
+}
+
+/* clickable navigation card */
+.indexChoices .indexCard {
+  box-sizing: border-box;         /* include padding/border in width */
+  display: flex;                  /* arrange contents with flexbox */
+  flex-direction: column;         /* image, heading, description vertically */
+  align-items: center;            /* center contents horizontally */
+  width: 312px;                   /* preferred card width */
+  max-width: 100%;                /* fit within narrow container */
+  padding: 14px;                  /* space inside border */
+  border: 3px solid #00693e;    /* green card border */
+  border-radius: 18px;            /* rounded card corners */
+  background: #fff;             /* white background */
+  color: #00693e;               /* default green text */
+  text-decoration: none;          /* remove link underline */
+  font-family: Arial, sans-serif; /* Arial with fallback font */
+
+  /* animate border, shadow and movement over 0.2 seconds */
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+/* illustrations inside cards */
+.indexChoices .indexCard img {
+  display: block;                 /* remove inline-image baseline gap */
+  width: 280px;                   /* preferred image width */
+  max-width: 100%;                /* shrink to fit card */
+  height: auto;                   /* preserve image proportions */
+  border-radius: 8px;             /* rounded image corners */
+}
+
+/* editable HTML heading inside card */
+.indexChoices .indexCardLabel {
+  display: block;                 /* heading gets its own block */
+  padding: 16px 8px 8px;          /* inside space: top, sides, bottom */
+  font-size: 22px;                /* heading text size */
+  font-weight: bold;              /* emphasize card heading */
+  text-align: center;             /* center heading text */
+}
+
+/* mouse hover or visible keyboard focus */
+.indexChoices .indexCard:hover,
+.indexChoices .indexCard:focus-visible {
+  border-color: #f5cf47;        /* change border to gold */
+
+  /* shadow: horizontal offset, vertical offset, blur, color */
+  box-shadow: 0 5px 14px rgba(0, 69, 38, 0.2); /* green; 20% opacity */
+
+  transform: translateY(-3px);    /* lift card without moving nearby content */
+}
+
+/* keyboard navigation indicator */
+.indexChoices .indexCard:focus-visible {
+  outline: 3px solid #00693e;   /* green outline outside border */
+  outline-offset: 4px;            /* gap between border and outline */
+}
+
+/* user requests reduced animation */
+@media (prefers-reduced-motion: reduce) {
+
+  /* apply visual changes immediately */
+  .indexChoices .indexCard {
+    transition: none;             /* disable animated transitions */
+  }
+
+  /* keep color/shadow changes; remove movement */
+  .indexChoices .indexCard:hover,
+  .indexChoices .indexCard:focus-visible {
+    transform: none;              /* keep card in original position */
+  }
+}
+
+/* explanatory HTML text inside card */
+.indexChoices .indexCardDescription {
+  display: block;                 /* description gets its own block */
+  padding: 0 8px 12px;            /* inside space: top, sides, bottom */
+  color: #333;                  /* dark gray text */
+  font-size: 16px;                /* description text size */
+  line-height: 1.5;               /* line height: 1.5 times font size */
+  text-align: center;             /* center description text */
+}
+
+/* How It Works section below cards */
+.indexHowItWorks {
+  padding: 0 20px 32px;           /* inside space: top, sides, bottom */
+  text-align: center;             /* center section text */
+  font-family: Arial, sans-serif; /* match card font */
+}
+
+/* How It Works heading */
+.indexHowItWorks h2 {
+  color: #00693e;               /* green heading */
+  font-size: 22px;                /* heading text size */
+  margin: 0 0 12px;               /* outside space: top, sides, bottom */
+}
+
+/* How It Works explanation */
+.indexHowItWorks p {
+  color: #333;                  /* dark gray text */
+  line-height: 1.6;               /* line height: 1.6 times font size */
+  margin: 0;                      /* remove default paragraph margins */
+}

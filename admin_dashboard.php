@@ -316,7 +316,7 @@ M, W 10:00 - 10:50 a.m.
       <button type="button" onclick="showSection('searchSection')">Search Reports</button>
     </div>
 
-    <p><a href="admin_logout.php">Log out</a></p>
+    <p><a href="php/admin_logout.php">Log out</a></p>
 
     <?php if ($statusMessage): ?>
       <p class="yellowText"><?= htmlspecialchars($statusMessage) ?></p>

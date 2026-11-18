@@ -292,6 +292,12 @@ M, W 10:00 - 10:50 a.m.
     .edit-btn:hover {
       background: #e6c034;
     }
+
+    /* Match found/lost spacing for Other boxes */
+    #categoryOtherBox,
+    #locationOtherBox {
+      padding-top: 10px;
+    }
   </style>
 </head>
 
@@ -319,7 +325,7 @@ M, W 10:00 - 10:50 a.m.
     <p><a href="php/admin_logout.php">Log out</a></p>
 
     <?php if ($statusMessage): ?>
-      <p class="yellowText"><?= htmlspecialchars($statusMessage) ?></p>
+      <p style="color: #000;"><?= htmlspecialchars($statusMessage) ?></p>
     <?php endif; ?>
 
     <!-- Generate Report form -->
@@ -334,10 +340,11 @@ M, W 10:00 - 10:50 a.m.
           <?php foreach ($categories as $cat): ?>
             <option value="<?= htmlspecialchars($cat['category_id']) ?>"><?= htmlspecialchars($cat['category_name']) ?></option>
           <?php endforeach; ?>
-          <option value="other">Other</option>
+          <option value="other">Other — add a category</option>
         </select>
-        <div id="categoryOtherBox" style="display:none; margin-top:6px;">
-          <input type="text" name="category_other" placeholder="Enter category">
+        <div id="categoryOtherBox" style="display:none;">
+          <label for="category_other">Other Category:</label>
+          <input type="text" id="category_other" name="category_other" maxlength="100" disabled>
         </div>
 
         <br><br>
@@ -368,10 +375,11 @@ M, W 10:00 - 10:50 a.m.
           <?php foreach ($locations as $loc): ?>
             <option value="<?= htmlspecialchars($loc['location_id']) ?>"><?= htmlspecialchars($loc['location_name']) ?></option>
           <?php endforeach; ?>
-          <option value="other">Other</option>
+          <option value="other">Other — add a location</option>
         </select>
-        <div id="locationOtherBox" style="display:none; margin-top:6px;">
-          <input type="text" name="location_other" placeholder="Enter building / location">
+        <div id="locationOtherBox" style="display:none;">
+          <label for="location_other">Other Location:</label>
+          <input type="text" id="location_other" name="location_other" maxlength="100" disabled>
         </div>
 
         <br><br>
@@ -530,12 +538,25 @@ M, W 10:00 - 10:50 a.m.
       document.getElementById(sectionId).style.display = 'block';
     }
 
-    document.getElementById('category').addEventListener('change', function () {
-      document.getElementById('categoryOtherBox').style.display = this.value === 'other' ? 'block' : 'none';
-    });
-    document.getElementById('location').addEventListener('change', function () {
-      document.getElementById('locationOtherBox').style.display = this.value === 'other' ? 'block' : 'none';
-    });
+    function setupOther(selectId, boxId, inputId) {
+      var select = document.getElementById(selectId);
+      var box = document.getElementById(boxId);
+      var input = document.getElementById(inputId);
+
+      function toggle() {
+        var isOther = select.value === 'other';
+        box.style.display = isOther ? 'block' : 'none';
+        input.disabled = !isOther;
+        input.required = isOther;
+        if (!isOther) input.value = '';
+      }
+
+      select.addEventListener('change', toggle);
+      toggle(); // run once on load
+    }
+
+    setupOther('category', 'categoryOtherBox', 'category_other');
+    setupOther('location', 'locationOtherBox', 'location_other');
   </script>
 </body>
 </html>

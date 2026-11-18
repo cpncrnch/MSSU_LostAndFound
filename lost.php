@@ -48,6 +48,21 @@ M, W 10:00 - 10:50 a.m.
     textarea {
       vertical-align: top;
     }
+    .lostReview {
+      max-width: 500px;
+      width: calc(100% - 60px);
+      max-height: 85vh;
+      overflow: auto;
+      overflow-wrap: anywhere;
+    }
+    .lostReview button {
+      margin-right: 6px;
+    }
+    /* Match found.php spacing for Other boxes */
+    #categoryOtherBox,
+    #locationOtherBox {
+      padding-top: 10px;
+    }
   </style>
 </head>
 
@@ -65,7 +80,7 @@ M, W 10:00 - 10:50 a.m.
   </header>
 
   <div class="lostBody">
-    <p><a class="homeLink" href="index.html">Lost &amp; Found Home</a></p>
+    <p><a href="index.html">Lost &amp; Found Home</a></p>
     <h2>Report a Lost Item</h2>
 
     <div id="statusMessage"></div>
@@ -76,16 +91,16 @@ M, W 10:00 - 10:50 a.m.
         var msg = params.get("msg");
         var box = document.getElementById("statusMessage");
         if (status === "lost_ok") {
-          box.innerHTML = '<p class="yellowText">Your lost item report has been submitted. Campus Police will be in touch if needed.</p>';
+          box.innerHTML = '<p style="color: #000;">Your lost item report has been submitted.</p>';
         } else if (status === "error" && msg) {
-          box.innerHTML = '<p class="yellowText">' + decodeURIComponent(msg) + '</p>';
+          box.innerHTML = '<p style="color: #000;">' + decodeURIComponent(msg) + '</p>';
         }
       })();
     </script>
 
     <div class="form-with-image">
       <div class="form-section">
-        <form action="php/submit_lost.php" method="POST">
+        <form id="lostForm" action="php/submit_lost.php" method="POST">
 
           <label for="category">Category:</label>
           <select id="category" name="category_id" required>
@@ -95,10 +110,11 @@ M, W 10:00 - 10:50 a.m.
                 <?= htmlspecialchars($cat['category_name']) ?>
               </option>
             <?php endforeach; ?>
-            <option value="other">Other</option>
+            <option value="other">Other — add a category</option>
           </select>
-          <div id="categoryOtherBox" style="display:none; margin-top:6px;">
-            <input type="text" name="category_other" placeholder="Enter category">
+          <div id="categoryOtherBox" style="display:none;">
+            <label for="category_other">Other Category:</label>
+            <input type="text" id="category_other" name="category_other" maxlength="100" placeholder="" disabled>
           </div>
 
           <br><br>
@@ -131,10 +147,11 @@ M, W 10:00 - 10:50 a.m.
                 <?= htmlspecialchars($loc['location_name']) ?>
               </option>
             <?php endforeach; ?>
-            <option value="other">Other</option>
+            <option value="other">Other — add a location</option>
           </select>
-          <div id="locationOtherBox" style="display:none; margin-top:6px;">
-            <input type="text" name="location_other" placeholder="Enter building / location">
+          <div id="locationOtherBox" style="display:none;">
+            <label for="location_other">Other Location:</label>
+            <input type="text" id="location_other" name="location_other" maxlength="100" placeholder="" disabled>
           </div>
 
           <br><br>
@@ -235,6 +252,15 @@ M, W 10:00 - 10:50 a.m.
 
   </div>
 
+  <!-- Review dialog for lost report -->
+  <dialog id="lostReview" class="lostReview">
+    <h2>Verify Lost Report</h2>
+    <div id="lostPreview"></div>
+    <button type="button" id="confirmLost">OK</button>
+    <button type="button" id="cancelLost">Cancel</button>
+    <button type="button" id="editLost">Edit</button>
+  </dialog>
+
   <footer>
     <p>&copy; 2026.<br>
       This page was developed for the Fall 2026 CIS 340 Website Administration II class
@@ -242,18 +268,94 @@ M, W 10:00 - 10:50 a.m.
   </footer>
 
   <script>
-    document.getElementById('category').addEventListener('change', function () {
-      document.getElementById('categoryOtherBox').style.display = this.value === 'other' ? 'block' : 'none';
-    });
-    document.getElementById('location').addEventListener('change', function () {
-      document.getElementById('locationOtherBox').style.display = this.value === 'other' ? 'block' : 'none';
-    });
+    // Other category/location toggle (with required + disabled handling)
+    function setupOther(selectId, boxId, inputId) {
+      var select = document.getElementById(selectId);
+      var box = document.getElementById(boxId);
+      var input = document.getElementById(inputId);
+
+      function toggle() {
+        var isOther = select.value === 'other';
+        box.style.display = isOther ? 'block' : 'none';
+        input.disabled = !isOther;
+        input.required = isOther;
+        if (!isOther) input.value = '';
+      }
+
+      select.addEventListener('change', toggle);
+      toggle(); // run once on load
+    }
+
+    setupOther('category', 'categoryOtherBox', 'category_other');
+    setupOther('location', 'locationOtherBox', 'location_other');
 
     function showForm(formId) {
       document.getElementById('myReportsForm').style.display = 'none';
       document.getElementById('searchForm').style.display = 'none';
       document.getElementById(formId).style.display = 'block';
     }
+
+    // Lost report review dialog (only for the main form)
+    document.addEventListener('DOMContentLoaded', function () {
+      var form = document.getElementById('lostForm');
+      var review = document.getElementById('lostReview');
+      var preview = document.getElementById('lostPreview');
+      var status = document.getElementById('statusMessage');
+
+      function selectedName(select, otherId) {
+        if (select.value === 'other') {
+          var otherInput = document.getElementById(otherId);
+          return otherInput ? otherInput.value.trim() : 'Other';
+        }
+        return select.options[select.selectedIndex].text;
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        status.textContent = '';
+
+        var fields = [
+          ['Category', selectedName(form.elements.category_id, 'category_other')],
+          ['Item Description', form.elements.itemDescription.value.trim()],
+          ['Identifying Details', form.elements.identifying_details.value.trim() || 'None'],
+          ['Date Lost', form.elements.dateLost.value],
+          ['Time Lost', form.elements.timeLost.value || 'Not provided'],
+          ['Location', selectedName(form.elements.location_id, 'location_other')],
+          ['Room / Specific Area', form.elements.location_text.value.trim() || 'Not provided'],
+          ['Notes', form.elements.notes.value.trim() || 'None'],
+          ['Name', form.elements.first_name.value.trim() + ' ' + form.elements.last_name.value.trim()],
+          ['Email', form.elements.email.value.trim()]
+        ];
+
+        preview.innerHTML = '';
+        fields.forEach(function (field) {
+          var line = document.createElement('p');
+          line.textContent = field[0] + ': ' + field[1];
+          preview.appendChild(line);
+        });
+
+        review.showModal();
+      });
+
+      document.getElementById('cancelLost').addEventListener('click', function () {
+        review.close();
+        status.innerHTML = '<p style="color: #000;">Submission canceled. Nothing saved.</p>';
+      });
+
+      document.getElementById('editLost').addEventListener('click', function () {
+        review.close();
+        form.elements.itemDescription.focus();
+      });
+
+      document.getElementById('confirmLost').addEventListener('click', function () {
+        if (!form.reportValidity()) {
+          review.close();
+          return;
+        }
+        document.getElementById('confirmLost').disabled = true;
+        form.submit();
+      });
+    });
   </script>
 </body>
 </html>

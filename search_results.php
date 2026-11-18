@@ -82,7 +82,8 @@ if ($searchType === 'my_reports') {
         <a href="https://www.mssu.edu/">
           <img alt="Missouri Southern State University" src="images/header-logo.png" height="82" width="240">
         </a>
-        <h2 class="whiteText"><?= htmlspecialchars($title) ?></h2>
+        <h2 class="whiteText" style="flex: 1; text-align: center; margin: 0;"><?= htmlspecialchars($title) ?></h2>
+        <p class="yellowText" style="text-align: center; margin: 0;">This is a FAUX<br>MSSU website!!</p>
       </div>
     </div>
   </header>

@@ -83,7 +83,8 @@
   .foundLayout {
     flex-direction: column;   /* form above illustration */
     margin: 0;
-    padding: 20px;            /* equal inside space on all sides */
+    padding: 20px 0 20px 40px; /* Keep vertical padding and match the Lost page's left inset. */
+    /*padding: 20px;*/            /* equal inside space on all sides */
   }
 
   /* full-width stacked sections */
@@ -100,4 +101,19 @@
     align-self: center;       /* center within vertical layout */
     padding-top: 0;           /* remove desktop image offset */
   }
+
+  /* Narrow "phone" view (Chrome’s mobile preview: 390 px wide × 844 px tall)
+     issue fix:
+     Keep the Found review window inside the screen on narrow devices.
+     In mobile preview, the right border was cut off. */
+  .foundReview {
+    /* Count padding and border as part of the width so they
+       don't make the window wider than the space we set aside. */
+    box-sizing: border-box;
+
+    /* Reserve 24px of space around the window.
+       With the window centered, that leaves 12px on each side. */
+    width: calc(100% - 24px);
+  }
+
 }

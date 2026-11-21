@@ -263,14 +263,80 @@ M, W 10:00 - 10:50 a.m.
       <!-- do we need phone number? will we have a way to text finder? -->
       </div>
 
-      <br><br>
-
-      
+      <br>
+     
       <!-- browser validation, then JavaScript review popup -->
 
       <button type="submit" <?php if (!$choicesReady) echo 'disabled'; ?>>Submit</button> <!--  button element -->
 
     </form>
+
+        <br><br>
+
+<!-- Match the lookup buttons and forms on the Lost page. -->
+<button type="button" onclick="showForm('myReportsForm')">View My Reports</button>
+<button type="button" onclick="showForm('searchForm')">Search Reports</button>
+
+<!-- Look up reports using the email entered here. -->
+<div id="myReportsForm" style="display:none; margin-top:15px;">
+  <form action="search_results.php" method="GET">
+    <input type="hidden" name="search_type" value="my_reports">
+    <input type="hidden" name="from" value="found">
+
+    <label for="myEmail">Email:</label>
+    <input type="email" id="myEmail" name="email" required>
+    <button type="submit">Show My Reports</button>
+  </form>
+</div>
+
+<!-- Use the same search filters and dropdown choices as the Lost page. -->
+<div id="searchForm" style="display:none; margin-top:15px;">
+  <form action="search_results.php" method="GET">
+    <input type="hidden" name="search_type" value="general">
+    <input type="hidden" name="from" value="found">
+
+    <label for="searchCategory">Category:</label>
+    <select id="searchCategory" name="category_id">
+      <option value="">Any</option>
+      <?php foreach ($categories as $cat): ?>
+        <option value="<?= htmlspecialchars($cat['category_id']) ?>">
+          <?= htmlspecialchars($cat['category_name']) ?>
+        </option>
+      <?php endforeach; ?>
+    </select>
+
+    <br><br>
+    <label for="searchDesc">Description contains:</label>
+    <input type="text" id="searchDesc" name="description">
+
+    <br><br>
+    <label for="searchDate">Date:</label>
+    <input type="date" id="searchDate" name="date">
+
+    <br><br>
+    <label for="searchLocation">Location:</label>
+    <select id="searchLocation" name="location_id">
+      <option value="">Any</option>
+      <?php foreach ($locations as $loc): ?>
+        <option value="<?= htmlspecialchars($loc['location_id']) ?>">
+          <?= htmlspecialchars($loc['location_name']) ?>
+        </option>
+      <?php endforeach; ?>
+    </select>
+
+    <br><br>
+    <button type="submit">Search</button>
+  </form>
+</div>
+
+<script>
+  // Hide both lookup forms, then show the one the user selected.
+  function showForm(formId) {
+    document.getElementById('myReportsForm').style.display = 'none';
+    document.getElementById('searchForm').style.display = 'none';
+    document.getElementById(formId).style.display = 'block';
+  }
+</script>
     </div>
 
     <!-- decorative illustration; no link or form controls -->

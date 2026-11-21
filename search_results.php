@@ -72,6 +72,7 @@ if ($searchType === 'my_reports') {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= htmlspecialchars($title) ?></title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -89,7 +90,16 @@ if ($searchType === 'my_reports') {
   </header>
 
   <div class="lostBody">
-    <p><a href="lost.php">Back to Lost Item</a> | <a href="index.html">Lost &amp; Found Home</a></p>
+<p>
+  <?php if (($_GET['from'] ?? '') === 'found'): ?>
+    <a href="found.php">Back to Found Item</a>
+  <?php else: ?>
+    <a href="lost.php">Back to Lost Item</a>
+  <?php endif; ?>
+  | <a href="index.html">Lost &amp; Found Home</a>
+</p>
+
+  <!-- <p><a href="lost.php">Back to Lost Item</a> | <a href="index.html">Lost &amp; Found Home</a></p> -->
     <h2><?= htmlspecialchars($title) ?></h2>
 
     <?php if (count($results) === 0): ?>

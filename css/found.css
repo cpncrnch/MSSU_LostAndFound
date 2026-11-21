@@ -4,24 +4,25 @@
 .foundLayout {
   display: flex;              /* columns side by side */
   align-items: flex-start;    /* align column tops */
-  gap: 30px;                  /* space between columns */
-  margin: 0 auto;             /* center container */
-  padding: 24px 30px;         /* inside space: vertical, horizontal */
-  max-width: 1200px;          /* limit page content width */
+  gap: 40px;                  /* space between columns */
+  margin: 0 40px;             /* match Lost page side margins */
+  padding: 0;         /* match Lost page top spacing */
+  max-width: none;          /* keep content aligned to page */
   box-sizing: border-box;     /* include padding/border in width */
 }
 
 /* form column */
 .foundLayout .foundFormColumn {
-  flex: 1 1 450px;            /* grow, shrink, starting width */
+  flex: 1 1 420px;
+  max-width: 520px;            /* grow, shrink, starting width */
   min-width: 0;               /* allow shrinking below content width */
 }
 
 /* nonclickable illustration column */
 .foundLayout .foundIllustration {
-  flex: 1 1 480px;            /* grow, shrink, starting width */
+  flex: 0 1 380px;            /* grow, shrink, starting width */
   min-width: 0;               /* allow column to shrink */
-  padding-top: 70px;          /* lower image within column */
+  padding-top: 96px;          /* align image near first form field */
 }
 
 /* illustration sizing */
@@ -81,6 +82,7 @@
   /* switch from columns to vertical layout */
   .foundLayout {
     flex-direction: column;   /* form above illustration */
+    margin: 0;
     padding: 20px;            /* equal inside space on all sides */
   }
 
@@ -89,11 +91,12 @@
   .foundLayout .foundIllustration {
     flex: none;               /* disable flex growing/shrinking */
     width: 100%;              /* fill available container width */
+    max-width: none;
   }
 
   /* illustration below form */
   .foundLayout .foundIllustration {
-    max-width: 480px;         /* limit image column width */
+    max-width: 380px;         /* limit image column width */
     align-self: center;       /* center within vertical layout */
     padding-top: 0;           /* remove desktop image offset */
   }

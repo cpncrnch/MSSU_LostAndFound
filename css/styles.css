@@ -234,6 +234,27 @@ footer {
   background: #e6c034;
 }
 
+.success-message {
+  display: inline-block;
+  background-color: #d4edda;          /* stronger green */
+  color: #000;
+  border: 1px solid #a3d9b1;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+.error-message {
+  display: inline-block;
+  background-color: #f8d7da;          /* stronger red */
+  color: #000;
+  border: 1px solid #f1aeb5;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 10px 0;
+  font-weight: 600;
+}
 
 
 

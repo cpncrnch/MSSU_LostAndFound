@@ -35,13 +35,13 @@ M, W 10:00 - 10:50 a.m.
     <h2>Admin Login</h2>
     <p>Sign in to access the admin dashboard.</p>
 
-        <div id="loginError"></div>
+    <div id="loginError"></div>
     <script>
       (function () {
         var params = new URLSearchParams(window.location.search);
         if (params.get("error")) {
           document.getElementById("loginError").innerHTML =
-            '<p style="color: #000;">Invalid email or password. Please try again.</p>';
+            '<p class="error-message">Invalid email or password. Please try again.</p>';
         }
       })();
     </script>

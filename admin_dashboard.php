@@ -325,7 +325,11 @@ M, W 10:00 - 10:50 a.m.
     <p><a href="php/admin_logout.php">Log out</a></p>
 
     <?php if ($statusMessage): ?>
-      <p style="color: #000;"><?= htmlspecialchars($statusMessage) ?></p>
+      <?php
+        $isSuccess = (stripos($statusMessage, 'success') !== false);
+        $msgClass = $isSuccess ? 'success-message' : 'error-message';
+      ?>
+      <p class="<?= $msgClass ?>"><?= htmlspecialchars($statusMessage) ?></p>
     <?php endif; ?>
 
     <!-- Generate Report form -->

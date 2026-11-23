@@ -112,9 +112,9 @@ M, W 10:00 - 10:50 a.m.
     <!-- js display for submission status -->
     <p id="foundStatus" role="status"><?php
       if ($error !== '') {
-          echo e($error);
+          echo '<span class="error-message">' . e($error) . '</span>';
       } elseif (isset($_GET['saved'])) {
-          echo 'Found report saved to database.';
+          echo '<span class="success-message">Found report saved to database.</span>';
       }
     ?></p>
     

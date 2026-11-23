@@ -80,7 +80,7 @@ M, W 10:00 - 10:50 a.m.
   </header>
 
   <div class="lostBody">
-    <p><a href="index.html">Lost &amp; Found Home</a></p>
+    <p><a class="homeLink" href="index.html">Lost &amp; Found Home</a></p>
     <h2>Report a Lost Item</h2>
 
     <div id="statusMessage"></div>
@@ -91,9 +91,9 @@ M, W 10:00 - 10:50 a.m.
         var msg = params.get("msg");
         var box = document.getElementById("statusMessage");
         if (status === "lost_ok") {
-          box.innerHTML = '<p style="color: #000;">Your lost item report has been submitted.</p>';
+          box.innerHTML = '<p class="success-message">Your lost item report has been submitted.</p>';
         } else if (status === "error" && msg) {
-          box.innerHTML = '<p style="color: #000;">' + decodeURIComponent(msg) + '</p>';
+          box.innerHTML = '<p class="error-message">' + decodeURIComponent(msg) + '</p>';
         }
       })();
     </script>

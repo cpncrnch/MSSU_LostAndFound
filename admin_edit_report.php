@@ -46,6 +46,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_report'])) {
     try {
         mysqli_begin_transaction($conn);
 
+                // Require claimant info when status is claimed or returned
+        $newStatus = $_POST['status'] ?? '';
+        if ($newStatus === 'claimed' || $newStatus === 'returned') {
+            $claimerNameCheck = trim($_POST['claimer_name'] ?? '');
+            $claimerEmailCheck = trim($_POST['claimer_email'] ?? '');
+            if ($claimerNameCheck === '' || $claimerEmailCheck === '') {
+                throw new Exception('Claimant name and email are required when status is Claimed or Returned.');
+            }
+        }
+
         // Build detailed change list for the audit note
         $changes = [];
         $fieldsToCheck = [
@@ -225,8 +235,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_report'])) {
         <a href="https://www.mssu.edu/">
           <img alt="Missouri Southern State University" src="images/header-logo.png" height="82" width="240">
         </a>
-        <h2 class="whiteText">EDIT REPORT</h2>
-        <p class="yellowText">This is a FAUX MSSU website!!</p>
+        <h2 class="whiteText" style="flex: 1; text-align: center; margin: 0;">EDIT REPORT</h2>
+        <p class="yellowText" style="text-align: center; margin: 0;">This is a FAUX<br>MSSU website!!</p>
       </div>
     </div>
   </header>
@@ -236,7 +246,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_report'])) {
     <p><a href="admin_dashboard.php?do_search=1">← Back to Search</a></p>
 
     <?php if ($message): ?>
-      <p class="yellowText"><?= htmlspecialchars($message) ?></p>
+      <?php
+        $isSuccess = (stripos($message, 'success') !== false);
+        $msgClass = $isSuccess ? 'success-message' : 'error-message';
+      ?>
+      <p class="<?= $msgClass ?>"><?= htmlspecialchars($message) ?></p>
     <?php endif; ?>
 
     <form method="post" class="edit-form">

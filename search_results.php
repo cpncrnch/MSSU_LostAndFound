@@ -72,9 +72,41 @@ if ($searchType === 'my_reports') {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= htmlspecialchars($title) ?></title>
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .finder-link {
+      color: var(--dkGreen);
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .finder-link:hover {
+      color: var(--medGreen);
+    }
+    #finderDialog {
+      max-width: 420px;
+      border: none;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    #finderDialog::backdrop {
+      background: rgba(0,0,0,0.4);
+    }
+    #finderDialog button {
+      margin-top: 15px;
+      float: right;
+      background: var(--dkGreen);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -90,16 +122,15 @@ if ($searchType === 'my_reports') {
   </header>
 
   <div class="lostBody">
-<p>
-  <?php if (($_GET['from'] ?? '') === 'found'): ?>
-    <a href="found.php">Back to Found Item</a>
-  <?php else: ?>
-    <a href="lost.php">Back to Lost Item</a>
-  <?php endif; ?>
-  | <a href="index.html">Lost &amp; Found Home</a>
-</p>
+    <p>
+      <?php if (($_GET['from'] ?? '') === 'found'): ?>
+        <a class="homeLink" href="found.php">Back to Found Item</a>
+      <?php else: ?>
+        <a class="homeLink" href="lost.php">Back to Lost Item</a>
+      <?php endif; ?>
+      | <a class="homeLink" href="index.html">Lost &amp; Found Home</a>
+    </p>
 
-  <!-- <p><a href="lost.php">Back to Lost Item</a> | <a href="index.html">Lost &amp; Found Home</a></p> -->
     <h2><?= htmlspecialchars($title) ?></h2>
 
     <?php if (count($results) === 0): ?>
@@ -114,17 +145,63 @@ if ($searchType === 'my_reports') {
             <?= htmlspecialchars($row['location_name']) ?> —
             <?= htmlspecialchars(date('m/d/Y', strtotime($row['incident_date']))) ?>
             (Status: <?= htmlspecialchars($row['status']) ?>,
-             Holder: <?= htmlspecialchars($row['property_holder']) ?>)
+             Holder: 
+             <?php if (strtolower($row['property_holder']) === 'finder'): ?>
+               <a href="#" class="finder-link" 
+                  data-item="<?= htmlspecialchars($row['description']) ?>"
+                  data-report="<?= (int)$row['report_id'] ?>">
+                 finder
+               </a>
+             <?php else: ?>
+               <?= htmlspecialchars($row['property_holder']) ?>
+             <?php endif; ?>)
           </li>
         <?php endforeach; ?>
       </ol>
     <?php endif; ?>
   </div>
 
+  <!-- Demonstration contact-finder dialog -->
+  <dialog id="finderDialog">
+    <h3 style="margin-top:0;">Contact Finder</h3>
+    <p>Item: <span id="dialogItem"></span></p>
+    <p>Report number: <span id="dialogReport"></span></p>
+    <p>This will let you contact the finder without displaying their private contact information.</p>
+    <p><em>Demonstration only. No message has been sent.</em></p>
+    <button type="button" id="closeFinderDialog">OK</button>
+  </dialog>
+
   <footer>
     <p>&copy; 2026.<br>
       This page was developed for the Fall 2026 CIS 340 Website Administration II class
       by the Command Line Vets, Zach Solomon & Brian Brown. All rights reserved.</p>
   </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const dialog = document.getElementById('finderDialog');
+      const itemSpan = document.getElementById('dialogItem');
+      const reportSpan = document.getElementById('dialogReport');
+      const closeBtn = document.getElementById('closeFinderDialog');
+
+      document.querySelectorAll('.finder-link').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          itemSpan.textContent = this.dataset.item;
+          reportSpan.textContent = this.dataset.report;
+          dialog.showModal();
+        });
+      });
+
+      closeBtn.addEventListener('click', function () {
+        dialog.close();
+      });
+
+      // Close on backdrop click
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) dialog.close();
+      });
+    });
+  </script>
 </body>
 </html>

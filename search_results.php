@@ -25,13 +25,13 @@ if ($searchType === 'my_reports') {
         $title = 'My Reports';
     }
 } elseif ($searchType === 'general') {
-    $sql = "
+       $sql = "
         SELECT r.report_id, r.report_type, r.description, r.incident_date,
                r.status, r.property_holder, l.location_name, c.category_name
         FROM reports r
         JOIN locations l ON r.location_id = l.location_id
         JOIN categories c ON r.category_id = c.category_id
-        WHERE 1=1
+        WHERE r.status IN ('open', 'awaiting_verification')
     ";
     $params = [];
     $types = '';

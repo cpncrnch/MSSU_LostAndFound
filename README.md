@@ -49,8 +49,14 @@ The project requirements currently specify:
 - JavaScript (client-side)
 - PHP (server-side)
 
+## Local setup
+
+In MySQL Workbench, run `sql/lnf_schema.sql` to create the database and tables. This script drops and recreates `mssu_lost_found`, so use it only when initializing or resetting that project database. Then run `sql/sampleData.sql` once. `sql/database_test.sql` contains optional read-only review queries.
+
+The local PHP configuration in `php/dbConfig.php` reads `DB_HOST`, `DB_NAME1`, `DB_USER`, and `MSSU_DB_PASSWORD` from the environment. Set `DB_NAME1` to `mssu_lost_found`; `php/dbConfig.php` uses MySQL port `3306`. Keep actual local values and administrator login credentials out of the README and GitHub.
+
 ## Current Status
 
 - GitHub repository created
 - Team members added as collaborators
-- Initial project planning in progress
+- The Lost and Found application is implemented and connected to the MySQL database. The SQL setup, sample-data, and database-test scripts are in the sql folder.

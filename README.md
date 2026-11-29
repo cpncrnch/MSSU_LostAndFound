@@ -55,6 +55,14 @@ In MySQL Workbench, run `sql/lnf_schema.sql` to create the database and tables. 
 
 The local PHP configuration in `php/dbConfig.php` reads `DB_HOST`, `DB_NAME1`, `DB_USER`, and `MSSU_DB_PASSWORD` from the environment. Set `DB_NAME1` to `mssu_lost_found`; `php/dbConfig.php` uses MySQL port `3306`. Keep actual local values and administrator login credentials out of the README and GitHub.
 
+Make sure the MySQL server is running and the required environment variables are set. Open PowerShell in the project folder containing `index.html` and run:
+
+```powershell
+php -S localhost:8000
+```
+
+Keep that window open while using the site. In a browser, open http://localhost:8000/index.html. Don’t open index.html directly from File Explorer; the PHP pages need to run through the PHP server.
+
 ## Current Status
 
 - GitHub repository created
